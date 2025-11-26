@@ -1,9 +1,19 @@
 use std::io;
 
-//Goal - Create a CLI Calculator
+//Goal - Create a CLI Calculator that support the following operations
+// Addition, Subtraction, Multiplication and Division
 
 fn main() {
     let mut input = String::new();
+
+    struct MathOperations;
+
+    impl MathOperations {
+        pub const ADDITION: u8 = 1;
+        pub const SUBTRACTION: u8 = 2;
+        pub const MULTIPLICATION: u8 = 3;
+        pub const DIVISION: u8 = 4;
+    }
 
     println!("Welcome to the CLI Calculator \nHere is how it works: \n1. Enter a number \n2. Select an operation \n3. Enter the second number \n4.Result is displayed");
 
@@ -19,13 +29,13 @@ fn main() {
 
     io::stdin().read_line(&mut calculator_operation).expect("Please enter a number");
 
-    let selected_calculator_operation:u32 = calculator_operation.trim().parse().expect("Please enter a number");
+    let selected_calculator_operation:u8 = calculator_operation.trim().parse().expect("Please enter a number");
 
     match selected_calculator_operation {
-        1 => println!("Addition selected, please enter the next number"),
-        2 => println!("Subtraction selected, please enter the next number"),
-        3 => println!("Multiplication selected, please enter the next number"),
-        4 => println!("Division selected, please enter the next number"),
+        MathOperations::ADDITION => println!("Addition selected, please enter the next number"),
+        MathOperations::SUBTRACTION => println!("Subtraction selected, please enter the next number"),
+        MathOperations::MULTIPLICATION => println!("Multiplication selected, please enter the next number"),
+        MathOperations::DIVISION => println!("Division selected, please enter the next number"),
         _ => println!("No operation for this entry, {}", selected_calculator_operation)
     }
 
@@ -38,19 +48,19 @@ fn main() {
     let operation_second_number:f64 = input_2.trim().parse().expect("Input must be a number");
 
     match selected_calculator_operation {
-        1 => {
+        MathOperations::ADDITION => {
             let result = operation_first_number + operation_second_number;
             println!("\n{} + {} = {}", operation_first_number, operation_second_number, result );
         },
-        2 => {
+        MathOperations::SUBTRACTION => {
         let result = operation_first_number - operation_second_number;
         println!("\n{} - {} = {}", operation_first_number, operation_second_number, result );
         },
-        3  => {
+        MathOperations::MULTIPLICATION  => {
         let result = operation_first_number * operation_second_number;
         println!("\n{} * {} = {}", operation_first_number, operation_second_number, result );
         } ,
-        4 => {
+        MathOperations::DIVISION => {
         let result = operation_first_number / operation_second_number;
         println!("\n{} / {} = {}", operation_first_number, operation_second_number, result );
         },
